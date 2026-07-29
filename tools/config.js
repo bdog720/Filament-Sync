@@ -116,14 +116,14 @@ const readProfiles = () => {
     return filteredProfiles
 }
 
-const initData = () => {
+const initData = (stockDatabase) => {
     if (!fs.existsSync('./data')) {
         fs.mkdirSync('./data');
     }
     let dir = './data/'
     let defaultDatabase = {
         'name': 'material_database.json',
-        'data': JSON.parse(defaultDatabaseFile)
+        'data': stockDatabase || JSON.parse(defaultDatabaseFile)
     }
     let defaultOptions = {
         'name': 'material_option.json',
